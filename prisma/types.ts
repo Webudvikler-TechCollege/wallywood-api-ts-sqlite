@@ -1,59 +1,34 @@
 export const fieldTypes: Record<string, Record<string, 'string' | 'number' | 'boolean' | 'date'>> = {
   user: {
     id: 'number',
-    name: 'string',
+    firstname: 'string',
+    lastname: 'string',
     email: 'string',
     password: 'string',
-    description: 'string',
-    image: 'string',
-    refreshToken: 'string',
     isActive: 'boolean'
   },
-  bagsize: {
+  genre: {
+    id: 'number',
+    title: 'string',
+    slug: 'string',
+    createdAt: 'date',
+    updatedAt: 'date'
+  },
+  poster: {
     id: 'number',
     name: 'string',
-    description: 'string'
-  },  
-  trip: {
-    id: 'number',
-    userId: 'number',
-    departureDate: 'date',
-    addressDeparture: 'string',
-    cityDeparture: 'string',
-    addressDestination: 'string',
-    cityDestination: 'string',
-    routeDeviation: 'number',
-    seatsTotal: 'number',
-    pricePerSeat: 'number',
-    bagSizeId: 'number',
-    comment: 'string',
-    allowChildren: 'boolean',
-    allowSmoking: 'boolean',
-    allowMusic: 'boolean',
-    allowPets: 'boolean',
-    hasComfort: 'boolean',
-    useFerry: 'boolean',
-    isElectric: 'boolean',
-    createdAt: 'date'
-  },
-  booking: {
-    id: 'number',
-    tripId: 'number',
-    userId: 'number',
-    comment: 'string',
-    numSeats: 'number',
-    createdAt: 'date'
-  },
-  review: {
-    id: 'number',
-    numStars: 'number',
-    comment: 'string',
-    reviewerId: 'number',
-    reviewedUserId: 'number'
-  },
-  slide: {
-    id: 'number',
+    slug: 'string',
+    description: 'string',
     image: 'string',
-    text: 'string'
+    width: 'number',
+    height: 'number',
+    price: 'number',
+    stock: 'number',
+    createdAt: 'date',
+    updatedAt: 'date'
+  },
+  genrePosterRel: {
+    genreId: 'number',
+    posterId: 'number'
   }
 };

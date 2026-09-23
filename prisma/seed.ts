@@ -19,15 +19,7 @@ const __dirname = path.dirname(__filename);
 const directory = path.join(__dirname, "csv");
 
 // Array til definition af rækkefølge
-const order = [
-  "user",
-  "bagsize",
-  "trip",
-  "booking",
-  "review",
-  "slide"
-] as const;
-
+const order = ["user", "genre", "poster"] as const;
 type SeedModelName = typeof order[number];
 
 async function main() {
@@ -73,9 +65,37 @@ async function main() {
       console.log(`${model} seeded (${cleanedData.length} rows)\n`);
     }
 
+    const relationContent = await readFile(
+      path.join(directory, "genrePosterRel.csv"),
+      "utf-8"
+    );
+
+    const relations = parse(relationContent, {
+      columns: true,
+      skip_empty_lines: true
+    }) as { genreId: string; posterId: string }[];
+
+    for (const row of relations) {
+      await prisma.genre.update({
+        where: {
+          id: Number(row.genreId)
+        },
+        data: {
+          posters: {
+            connect: {
+              id: Number(row.posterId)
+            }
+          }
+        }
+      });
+    }
+
+    console.log(`${relations.length} relationer seeded`);
+
     console.log("SEED COMPLETE");
   } catch (error) {
     console.error("SEED FAILED:", error);
+    process.exitCode = 1;
   } finally {
     await prisma.$disconnect();
   }
